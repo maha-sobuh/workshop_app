@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "562092201335",
+    "project_id": "workshopapp-6f5a5",
+    "storage_bucket": "workshopapp-6f5a5.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:562092201335:android:2cf02014eecc0b196afd72",
+        "android_client_info": {
+          "package_name": "com.example.workshop_app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCvXRDmxXIoQR9zqt4p2QDGMKwzP4ZZIHk"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
