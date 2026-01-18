@@ -1,7 +1,12 @@
 import 'package:flutter/material.dart';
 class DetailPage extends StatefulWidget {
-  const DetailPage({super.key});
-
+  String image, name, location, date, detail, price ;
+  DetailPage({required this.date
+    , required this.detail
+    , required this.image
+    , required this.location
+    , required this.name
+    , required this.price});
   @override
   State<DetailPage> createState() => _DetailPageState();
 }

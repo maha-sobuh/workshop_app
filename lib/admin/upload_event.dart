@@ -1,4 +1,10 @@
+import 'dart:io';
+
+import 'package:firebase_storage/firebase_storage.dart';
 import 'package:flutter/material.dart';
+import 'package:image_picker/image_picker.dart';
+import 'package:random_string/random_string.dart';
+import 'package:workshop_app/services/database.dart';
 class UploadEvent extends StatefulWidget {
   const UploadEvent({super.key});
 
@@ -7,8 +13,19 @@ class UploadEvent extends StatefulWidget {
 }
 
 class _UploadEventState extends State<UploadEvent> {
+  TextEditingController namecontroller = new TextEditingController() ;
+  TextEditingController pricecontroller = new TextEditingController() ;
+  TextEditingController detailcontroller = new TextEditingController() ;
+
   final List<String> eventCatrgory=["Embroidery & Textile Workshops","Pottery & Ceramics Workshops","Painting & Drawing","Handmade CraftsWorkshops"];
   String? value;
+  final ImagePicker _picker=ImagePicker();
+  File? selectedImage ;
+  Future getImage() async{
+    var image=await _picker.pickImage(source:ImageSource.gallery);
+    selectedImage=File(image!.path);
+    setState(() {});
+  }
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -26,7 +43,7 @@ class _UploadEventState extends State<UploadEvent> {
               SizedBox(width: MediaQuery.of(context).size.width/5),
               Text("Upload Event",
                 style: TextStyle(
-                  color: Colors.deepPurpleAccent,
+                  color: Color(0xFFFF7F50),
                   fontSize: 25,
                   fontWeight: FontWeight.bold,
                 ),
@@ -34,18 +51,26 @@ class _UploadEventState extends State<UploadEvent> {
 
             ],),
             SizedBox(height: 20,),
+            selectedImage!=null? Image.file(selectedImage! ,
+              height: 150,
+              width: 150,):
             Center(
-              child: Container(
-                height: 150,
-                width: 150,
-                child:
-                Icon(Icons.camera_alt_outlined),
-                decoration: BoxDecoration(
-                    border: Border.all(
-                        color: Colors.black45,
-                        width: 2.5),
-                    borderRadius:BorderRadius.circular(20)
-
+              child: GestureDetector(
+                onTap: (){
+                  getImage();
+                },
+                child: Container(
+                  height: 150,
+                  width: 150,
+                  child:
+                  Icon(Icons.camera_alt_outlined),
+                  decoration: BoxDecoration(
+                      border: Border.all(
+                          color: Colors.black45,
+                          width: 2.5),
+                      borderRadius:BorderRadius.circular(20)
+                
+                  ),
                 ),
               ),
             ),
@@ -66,6 +91,7 @@ class _UploadEventState extends State<UploadEvent> {
                 borderRadius: BorderRadius.circular(10),
               ),
               child: TextField(
+                controller: namecontroller,
                 decoration:InputDecoration(
                     border: InputBorder.none,
                     hintText: "Enter Event name"
@@ -74,7 +100,7 @@ class _UploadEventState extends State<UploadEvent> {
 
             ),
             SizedBox(height: 30.0),
-            Text("Ticket Price",
+            Text("Seat Price",
               style: TextStyle(
                 color:Colors.black,
                 fontSize: 22,
@@ -90,6 +116,7 @@ class _UploadEventState extends State<UploadEvent> {
                 borderRadius: BorderRadius.circular(10),
               ),
               child: TextField(
+                controller: pricecontroller,
                 decoration:InputDecoration(
                     border: InputBorder.none,
                     hintText: "Enter Ticket Price"
@@ -136,7 +163,7 @@ class _UploadEventState extends State<UploadEvent> {
 
             ),
             SizedBox(height: 30.0),
-            Text("Event Details",
+            Text("Workshop Details",
               style: TextStyle(
                 color:Colors.black,
                 fontSize: 22,
@@ -152,6 +179,7 @@ class _UploadEventState extends State<UploadEvent> {
                 borderRadius: BorderRadius.circular(10),
               ),
               child: TextField(
+                controller: detailcontroller,
                 maxLines: 6,
                 decoration:InputDecoration(
                     border: InputBorder.none,
@@ -161,20 +189,38 @@ class _UploadEventState extends State<UploadEvent> {
 
             ),
             SizedBox(height: 20.0,),
-            Center(
-              child: Container(
-                height:50 ,
-                decoration: BoxDecoration(
-                    color: Colors.deepPurpleAccent,
-                    borderRadius: BorderRadius.circular(10)
-                ),
-                width: 200,
-                child: Center(
-                  child: Text("Upload ",
-                    style: TextStyle(
-                      color:Colors.white,
-                      fontSize: 22,
-                      fontWeight: FontWeight.bold,
+            GestureDetector(
+              onTap: ()async{
+                String addId=randomAlphaNumeric(10) ;
+                Reference firebaseStorageRef=FirebaseStorage.instance.ref().child("blogImages").child(addId);
+                final UploadTask task = firebaseStorageRef.putFile(selectedImage!);
+                var downloadUrl = await (await task).ref.getDownloadURL();
+                String id=randomAlphaNumeric(10);
+                Map<String,dynamic> uploadevent= {
+                  "Image":downloadUrl ,
+                  "Name":namecontroller.text ,
+                  "Price":pricecontroller.text ,
+                  "Category" : value ,
+                  "Detail":detailcontroller.text ,
+                };
+                await DatabaseMethods().addEvent(uploadevent, id).then((value)
+                    {});
+              },
+              child: Center(
+                child: Container(
+                  height:50 ,
+                  decoration: BoxDecoration(
+                      color: Color(0xFFFF7F50),
+                      borderRadius: BorderRadius.circular(10)
+                  ),
+                  width: 200,
+                  child: Center(
+                    child: Text("Upload ",
+                      style: TextStyle(
+                        color:Colors.white,
+                        fontSize: 22,
+                        fontWeight: FontWeight.bold,
+                      ),
                     ),
                   ),
                 ),

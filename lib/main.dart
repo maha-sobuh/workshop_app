@@ -1,11 +1,13 @@
+import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:workshop_app/admin/upload_event.dart';
 import 'package:workshop_app/pages/SignUp.dart';
 import 'package:workshop_app/pages/detail_page.dart';
-
+import 'package:workshop_app/pages/bottomnav.dart';
+import 'package:workshop_app/pages/home.dart';
 void main() async{
   WidgetsFlutterBinding.ensureInitialized();
-
+  await Firebase.initializeApp();
   runApp(const MyApp());
 }
 

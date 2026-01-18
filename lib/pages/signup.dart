@@ -24,7 +24,7 @@ class _SignUpState extends State<SignUp> {
             ),
             Text("Workshop Booking App",
               style: TextStyle(
-                  color: Colors.deepPurpleAccent,
+                  color: Color(0xFFFF7F50),
                   fontSize: 30,
                   fontWeight: FontWeight.bold),
             ),
@@ -40,7 +40,7 @@ class _SignUpState extends State<SignUp> {
             Container(
               height: 70,
               margin: EdgeInsets.only(left: 30,right: 30),
-              decoration: BoxDecoration(color:Colors.deepPurpleAccent,borderRadius: BorderRadius.circular(40)),
+              decoration: BoxDecoration(color:Color(0xFFFF7F50),borderRadius: BorderRadius.circular(40)),
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
